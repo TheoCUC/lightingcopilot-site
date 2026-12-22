@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开源许可与 FFmpeg LGPL 源码 / Open Source — LightingCopilot</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="LightingCopilot">
+        <span>LightingCopilot</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html"><span data-i18n="zh">首页</span><span data-i18n="en">Home</span></a>
+        <a href="support.html"><span data-i18n="zh">技术支持</span><span data-i18n="en">Support</span></a>
+        <a href="privacy.html"><span data-i18n="zh">隐私政策</span><span data-i18n="en">Privacy</span></a>
+        <a class="active" href="ffmpeg-source.html"><span data-i18n="zh">开源与 FFmpeg</span><span data-i18n="en">Open Source</span></a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="zh">中文</button>
+          <button type="button" data-set-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <div data-i18n="zh">
+        <h1>开源许可与 FFmpeg (LGPL v2.1+) 源码说明</h1>
+        <p class="meta">LightingCopilot for macOS · 更新日期：2026-12-22</p>
+
+        <p>LightingCopilot（Mac App Store 版）通过独立子进程调用以 <strong>LGPL version 2.1 or later</strong> 许可编译的 <strong>FFmpeg / FFprobe</strong> 动态链接库（<code>.dylib</code>），严格禁用 <code>--enable-gpl</code>、<code>--enable-nonfree</code> 与 <code>--enable-version3</code>，且未修改 FFmpeg 编解码器源码。</p>
+
+        <h2>1. 对应的官方源码与 SHA-256 校验值</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>组件</th>
+                <th>版本</th>
+                <th>许可证</th>
+                <th>官方源码下载与 SHA-256</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>FFmpeg / FFprobe</strong></td>
+                <td>9.1</td>
+                <td>LGPL-2.1-or-later</td>
+                <td>
+                  <a href="https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz">ffmpeg-9.1.tar.xz</a><br>
+                  <code>1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>libopus</strong></td>
+                <td>1.5.2</td>
+                <td>BSD-3-Clause</td>
+                <td>
+                  <a href="https://github.com/xiph/opus/releases/download/v1.5.2/opus-1.5.2.tar.gz">opus-1.5.2.tar.gz</a><br>
+                  <code>65c1d2f78b9f2fb20082c38cbe47c951ad5839345876e46941612ee87f9a7ce1</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>libvpx</strong></td>
+                <td>1.15.2</td>
+                <td>BSD-3-Clause</td>
+                <td>
+                  <a href="https://github.com/webmproject/libvpx/archive/refs/tags/v1.15.2.tar.gz">libvpx-1.15.2.tar.gz</a><br>
+                  <code>26fcd3db88045dee380e581862a6ef106f49b74b6396ee95c2993a260b4636aa</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. FFmpeg 编译配置（macOS arm64，minos 12.0）</h2>
+        <pre>./configure --arch=arm64 \
+  --enable-shared --disable-static \
+  --disable-gpl --disable-nonfree --disable-version3 \
+  --disable-doc --disable-debug --disable-ffplay \
+  --disable-autodetect --disable-iconv --disable-avfoundation \
+  --disable-indevs --enable-indev=lavfi --disable-outdevs \
+  --enable-pthreads --enable-zlib --enable-bzlib \
+  --enable-audiotoolbox --enable-videotoolbox \
+  --enable-libvpx --enable-libopus</pre>
+        <p>动态链接库位于应用包内 <code>Contents/Resources/runtime/lib/</code>，可由高级用户依据 LGPL v2.1+ 条款单独检查或替换（重新签名运行需使用用户自有签名身份）。</p>
+
+        <h2>3. 书面要约（Written Offer）</h2>
+        <p>自您获取对应版本 LightingCopilot 之日起至少 <strong>3 年内</strong>，如需获取完整对应的 FFmpeg、libopus、libvpx 源代码归档以及构建脚本副本，请发送邮件至 <a href="mailto:isaaccaaboy@outlook.com">isaaccaaboy@outlook.com</a>（注明应用版本号），我们将免费提供电子下载方式。</p>
+
+        <h2>4. 其他内置开源组件</h2>
+        <ul>
+          <li><strong>Electron</strong>（MIT License）与 <strong>Chromium</strong>（见应用包内 <code>Contents/Resources/licenses/LICENSES.chromium.html</code>）</li>
+          <li><strong>Python 3.10.21</strong>（Python Software Foundation License）</li>
+          <li><strong>NumPy 2.2.6</strong>（BSD-3-Clause；其随附的 OpenBLAS、<code>libgfortran</code> / <code>libgcc_s</code> [GPLv3 + GCC Runtime Library Exception] 与 <code>libquadmath</code> 完整声明见包内 <code>numpy-2.2.6.dist-info/LICENSE.txt</code>）</li>
+          <li><strong>certifi</strong>（MPL-2.0 根证书集合）</li>
+        </ul>
+        <p>全部许可证全文均已随应用内置于 <code>Contents/Resources/licenses/</code>，可通过菜单栏「帮助 → 查看开源许可声明…」直接查阅。</p>
+      </div>
+
+      <div data-i18n="en">
+        <h1>Open Source Notices &amp; FFmpeg (LGPL v2.1+) Source</h1>
+        <p class="meta">LightingCopilot for macOS · Last updated: 2026-12-22</p>
+
+        <p>LightingCopilot (Mac App Store edition) invokes unmodified <strong>FFmpeg / FFprobe</strong> binaries built as dynamically linked shared libraries (<code>.dylib</code>) under the <strong>LGPL version 2.1 or later</strong>, with <code>--disable-gpl</code>, <code>--disable-nonfree</code>, and <code>--disable-version3</code>.</p>
+
+        <h2>1. Corresponding Source Archives &amp; SHA-256</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Version</th>
+                <th>License</th>
+                <th>Upstream Source &amp; SHA-256</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>FFmpeg / FFprobe</strong></td>
+                <td>9.1</td>
+                <td>LGPL-2.1-or-later</td>
+                <td>
+                  <a href="https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz">ffmpeg-9.1.tar.xz</a><br>
+                  <code>1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>libopus</strong></td>
+                <td>1.5.2</td>
+                <td>BSD-3-Clause</td>
+                <td>
+                  <a href="https://github.com/xiph/opus/releases/download/v1.5.2/opus-1.5.2.tar.gz">opus-1.5.2.tar.gz</a><br>
+                  <code>65c1d2f78b9f2fb20082c38cbe47c951ad5839345876e46941612ee87f9a7ce1</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>libvpx</strong></td>
+                <td>1.15.2</td>
+                <td>BSD-3-Clause</td>
+                <td>
+                  <a href="https://github.com/webmproject/libvpx/archive/refs/tags/v1.15.2.tar.gz">libvpx-1.15.2.tar.gz</a><br>
+                  <code>26fcd3db88045dee380e581862a6ef106f49b74b6396ee95c2993a260b4636aa</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. FFmpeg Configure Flags (macOS arm64, minos 12.0)</h2>
+        <pre>./configure --arch=arm64 \
+  --enable-shared --disable-static \
+  --disable-gpl --disable-nonfree --disable-version3 \
+  --disable-doc --disable-debug --disable-ffplay \
+  --disable-autodetect --disable-iconv --disable-avfoundation \
+  --disable-indevs --enable-indev=lavfi --disable-outdevs \
+  --enable-pthreads --enable-zlib --enable-bzlib \
+  --enable-audiotoolbox --enable-videotoolbox \
+  --enable-libvpx --enable-libopus</pre>
+        <p>The shared libraries reside in <code>Contents/Resources/runtime/lib/</code> inside the app bundle and remain separate from the main executable in accordance with LGPL v2.1+.</p>
+
+        <h2>3. Written Offer</h2>
+        <p>For at least <strong>three (3) years</strong> following your acquisition of a given version of LightingCopilot, you may request the exact corresponding source code archives for FFmpeg, libopus, and libvpx along with our build script by emailing <a href="mailto:isaaccaaboy@outlook.com">isaaccaaboy@outlook.com</a> with your app version.</p>
+
+        <h2>4. Other Bundled Open-Source Components</h2>
+        <ul>
+          <li><strong>Electron</strong> (MIT License) and <strong>Chromium</strong> (see bundled <code>Contents/Resources/licenses/LICENSES.chromium.html</code>)</li>
+          <li><strong>Python 3.10.21</strong> (Python Software Foundation License)</li>
+          <li><strong>NumPy 2.2.6</strong> (BSD-3-Clause; bundled OpenBLAS, <code>libgfortran</code> / <code>libgcc_s</code> under GPLv3 + GCC Runtime Library Exception, and <code>libquadmath</code> notices are in <code>numpy-2.2.6.dist-info/LICENSE.txt</code>)</li>
+          <li><strong>certifi</strong> (MPL-2.0 CA bundle)</li>
+        </ul>
+        <p>Full license texts are bundled in <code>Contents/Resources/licenses/</code> and accessible from the app’s <em>Help</em> menu.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Tianhao Wang · LightingCopilot</p>
+  </footer>
+</body>
+</html>

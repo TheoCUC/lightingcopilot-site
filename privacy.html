@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 / Privacy Policy — LightingCopilot</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="LightingCopilot">
+        <span>LightingCopilot</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html"><span data-i18n="zh">首页</span><span data-i18n="en">Home</span></a>
+        <a href="support.html"><span data-i18n="zh">技术支持</span><span data-i18n="en">Support</span></a>
+        <a class="active" href="privacy.html"><span data-i18n="zh">隐私政策</span><span data-i18n="en">Privacy</span></a>
+        <a href="ffmpeg-source.html"><span data-i18n="zh">开源与 FFmpeg</span><span data-i18n="en">Open Source</span></a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="zh">中文</button>
+          <button type="button" data-set-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <div data-i18n="zh">
+        <h1>隐私政策</h1>
+        <p class="meta">LightingCopilot for macOS · 生效日期：2026-12-22</p>
+
+        <div class="callout">
+          <strong>核心承诺：</strong>LightingCopilot <strong>不收集、不存储、不出售、不向开发者或任何第三方服务器传输您的个人数据</strong>。本应用不含账号体系、不含广告、不含追踪器，也不含遥测分析 SDK。
+        </div>
+
+        <h2>1. 数据收集与追踪声明</h2>
+        <p>与本应用随附的 <code>PrivacyInfo.xcprivacy</code> 隐私清单保持一致：</p>
+        <ul>
+          <li><code>NSPrivacyTracking</code>：<code>false</code>（不进行任何跨应用或跨网站追踪）</li>
+          <li><code>NSPrivacyCollectedDataTypes</code>：空（不收集任何个人身份信息、使用记录、诊断日志或位置信息）</li>
+        </ul>
+
+        <h2>2. 本地数据处理与 App Sandbox</h2>
+        <p>本应用在 macOS App Sandbox 沙盒环境中运行。您导入的音频、视频、工程文件（<code>.lcshow</code> / <code>.lcp</code>）、Timecode 导出包以及应用偏好设置仅保存在您的 Mac 本机磁盘或您主动选择的目录（例如 U 盘）中：</p>
+        <ul>
+          <li>应用仅能访问您通过系统文件对话框或 Finder 显式授权的文件与目录。</li>
+          <li>安全书签（Security-Scoped Bookmarks）仅保存在本机应用沙盒容器中，用于方便您重启后重新打开最近工程。</li>
+          <li>若您在设置中填写 grandMA2 控台登录密码，该凭据仅加密/隔离保存于您本机的应用沙盒配置目录，绝不会发送给开发者或任何外部服务。</li>
+        </ul>
+
+        <h2>3. 网络访问说明</h2>
+        <p>本应用不连接开发者或第三方云端服务器。您看到的 <strong>「本地网络（Local Network）」</strong> 权限请求仅在您主动配置局域网内的 grandMA2 灯光控台并执行 Timecode 交付时，用于您的 Mac 与控台之间的局域网直连通信（<code>com.apple.security.network.client</code>）。</p>
+
+        <h2>4. 必要理由 API（Required Reason API）</h2>
+        <p>为正常运行时间线媒体缓存、工程文件一致性校验与运行时定时器，应用及其内嵌组件仅按苹果规范声明并使用以下本地 API：</p>
+        <ul>
+          <li>文件时间戳（<code>C617.1</code>）：读取应用沙盒及用户所选文件的修改时间以检测变更与缓存有效性。</li>
+          <li>系统启动时间（<code>35F9.1</code>）：用于单调计时与播放/任务超时控制。</li>
+          <li>磁盘空间（<code>E174.1</code>）：用于检查媒体与工程写入时的可用空间。</li>
+        </ul>
+
+        <h2>5. 外部链接</h2>
+        <p>当您主动点击菜单栏「帮助」中的「技术支持」「隐私政策」或「FFmpeg 源码获取」时，系统浏览器将打开对应外部 HTTPS 网页；本应用自身不会在后台加载外部网页内容。</p>
+
+        <h2>6. 儿童隐私</h2>
+        <p>本应用不收集任何年龄段用户的个人信息，因此不会故意收集儿童的个人数据。</p>
+
+        <h2>7. 政策更新与联系方式</h2>
+        <p>若未来版本涉及数据实践变更，我们将在更新版本前修订本页面并同步更新 App Store 隐私标签。如有疑问，请联系：<a href="mailto:isaaccaaboy@outlook.com">isaaccaaboy@outlook.com</a>。</p>
+      </div>
+
+      <div data-i18n="en">
+        <h1>Privacy Policy</h1>
+        <p class="meta">LightingCopilot for macOS · Effective date: 2026-12-22</p>
+
+        <div class="callout">
+          <strong>Summary:</strong> LightingCopilot <strong>does not collect, sell, track, or transmit any personal data</strong> to the developer or any third party. There are no user accounts, no advertisements, no trackers, and no analytics or telemetry SDKs.
+        </div>
+
+        <h2>1. Data Collection &amp; Tracking</h2>
+        <p>Matching the app’s bundled <code>PrivacyInfo.xcprivacy</code> manifest:</p>
+        <ul>
+          <li><code>NSPrivacyTracking</code>: <code>false</code> (no cross-app or cross-site tracking)</li>
+          <li><code>NSPrivacyCollectedDataTypes</code>: empty (no personal identifiers, usage analytics, diagnostics, or location data collected)</li>
+        </ul>
+
+        <h2>2. Local Processing &amp; App Sandbox</h2>
+        <p>LightingCopilot runs inside the macOS App Sandbox. Your imported audio/video media, project files (<code>.lcshow</code> / <code>.lcp</code>), exported Timecode packages, and preferences remain strictly on your local Mac or in locations you explicitly choose (such as a USB drive):</p>
+        <ul>
+          <li>The app can only access files and folders you explicitly select via the system file picker or Finder.</li>
+          <li>Security-scoped bookmarks are stored solely inside the local sandbox container so you can reopen recent projects after relaunching the app.</li>
+          <li>If you enter a grandMA2 console password in Settings, it is stored locally inside your app sandbox configuration directory and is never transmitted to the developer or any external cloud service.</li>
+        </ul>
+
+        <h2>3. Network Access</h2>
+        <p>The app does not contact any developer or third-party cloud server. The macOS <strong>Local Network</strong> permission is requested strictly to allow direct local-area-network communication (<code>com.apple.security.network.client</code>) between your Mac and a grandMA2 lighting console that you explicitly configure for Timecode delivery.</p>
+
+        <h2>4. Required Reason APIs</h2>
+        <p>The app and its embedded runtime declare only the following local API categories for core functionality:</p>
+        <ul>
+          <li>File timestamps (<code>C617.1</code>): validating cache freshness and detecting changes to user-selected or sandbox files.</li>
+          <li>System boot time (<code>35F9.1</code>): monotonic timers for playback and task timeouts.</li>
+          <li>Disk space (<code>E174.1</code>): verifying available space before writing media or project files.</li>
+        </ul>
+
+        <h2>5. External Links</h2>
+        <p>If you choose <em>Support</em>, <em>Privacy Policy</em>, or <em>FFmpeg Source</em> from the <em>Help</em> menu, macOS opens those HTTPS pages in your default browser. The app does not load external web content in the background.</p>
+
+        <h2>6. Children’s Privacy</h2>
+        <p>Because LightingCopilot collects no personal data from anyone, it does not knowingly collect personal information from children.</p>
+
+        <h2>7. Changes &amp; Contact</h2>
+        <p>If future versions change how data is handled, we will update this page and our App Store privacy nutrition label before release. For privacy inquiries, contact <a href="mailto:isaaccaaboy@outlook.com">isaaccaaboy@outlook.com</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Tianhao Wang · LightingCopilot</p>
+  </footer>
+</body>
+</html>
